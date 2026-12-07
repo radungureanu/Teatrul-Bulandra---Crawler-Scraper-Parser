@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Caiet de sală{% endblock %} · Bulandra</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#continut">Sari la conținut</a>
+
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/">Bulandra<span>.</span></a>
+
+      <nav aria-label="Navigare principală">
+        {% set menu = [
+          ('home', 'Acasă'),
+          ('repertoire', 'Repertoriu'),
+          ('calendar', 'Program')
+        ] %}
+        {% set active = 'repertoire' if request.endpoint == 'show' else request.endpoint %}
+
+        {% for endpoint, label in menu %}
+          <a
+            href="{{ url_for(endpoint) }}"
+            {% if endpoint == active %}aria-current="page"{% endif %}
+          >{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="continut" class="wrap">
+    {% block body %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>
+        Teatrul „Lucia Sturdza Bulandra”<br>
+        <small>Proiect universitar · ETTI · 443B</small>
+      </span>
+      <span>
+        {% if stamp %}
+          Date colectate la {{ stamp[:10] | date_ro('short') }} {{ stamp[:4] }}
+        {% else %}
+          Bază de date nepopulată
+        {% endif %}
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
