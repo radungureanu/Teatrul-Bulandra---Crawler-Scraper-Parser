@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% from 'components.html' import eventlist, empty %}
+
+{% block title %}Program{% endblock %}
+
+{% block body %}
+  <div class="titleblock">
+    <div class="over ink">Caiet de sală / Calendar</div>
+    <h1>Program<span>.</span></h1>
+  </div>
+
+  <form method="get" class="filter">
+    <div>
+      <label for="period">Perioadă</label>
+      <select id="period" name="period">
+        <option value="future">De acum înainte</option>
+        <option value="all" {% if period == 'all' %}selected{% endif %}>
+          Toate datele colectate
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label for="month">Lună</label>
+      <select id="month" name="month">
+        <option value="">Toate lunile</option>
+        {% for item in months %}
+          <option value="{{ item }}" {% if item == month %}selected{% endif %}>
+            {{ (item ~ '-01') | date_ro('month') }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="venue">Sală</label>
+      <select id="venue" name="venue">
+        <option value="">Toate sălile</option>
+        {% for room in venues %}
+          <option {% if room == venue %}selected{% endif %}>{{ room }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button>Aplică</button>
+  </form>
+
+  {% set count = events | length %}
+  <p class="count">
+    {{ count }} {{ 'reprezentație' if count == 1 else 'reprezentații' }} · ora Bucureștiului
+  </p>
+
+  {% if events %}
+    {{ eventlist(events) }}
+  {% else %}
+    {{ empty('Nicio reprezentație pentru selecția curentă.') }}
+    <a class="textlink" href="/schedule?period=all">Arată toate datele colectate →</a>
+  {% endif %}
+{% endblock %}

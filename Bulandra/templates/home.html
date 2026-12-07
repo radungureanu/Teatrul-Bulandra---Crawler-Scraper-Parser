@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from 'components.html' import poster, eventlist, empty %}
+
+{% block body %}
+  <section class="hero">
+    <div class="hero-text">
+      <div class="over">Teatrul „Lucia Sturdza Bulandra”</div>
+      <h1>Caiet<br><i>de sală.</i></h1>
+      <p>Repertoriul și programul scenelor Bulandra din București.</p>
+      <a class="btn light" href="/schedule">Consultă programul <span>→</span></a>
+    </div>
+
+    <div class="exhibit">
+      {% for show in featured %}
+        <a
+          class="print print{{ loop.index }}"
+          href="/shows/{{ show.id }}"
+          aria-label="Fișa spectacolului {{ show.title }}"
+        >
+          {{ poster(show) }}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead">
+      <h2>Următoarele reprezentații</h2>
+      <a class="textlink" href="/schedule">Tot programul →</a>
+    </div>
+
+    {% if events %}
+      {{ eventlist(events) }}
+    {% else %}
+      {{ empty('Nu sunt reprezentații viitoare în ediția locală.') }}
+      <a class="textlink" href="/schedule?period=all">Vezi toate datele colectate →</a>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <div class="sectionhead">
+      <h2>Din repertoriu</h2>
+      <a class="textlink" href="/shows">Toate spectacolele ({{ shows | length }}) →</a>
+    </div>
+
+    <div class="indexlist">
+      {% for show in shows[:4] %}
+        <a href="/shows/{{ show.id }}">
+          <span>{{ show.title }}</span>
+          <small>{{ show.director or 'Regie nepublicată' }}</small>
+        </a>
+      {% else %}
+        {{ empty('Nu există încă spectacole colectate.') }}
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
